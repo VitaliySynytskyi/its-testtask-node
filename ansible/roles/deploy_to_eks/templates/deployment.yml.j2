@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-task-app
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: test-task-app
+  template:
+    metadata:
+      labels:
+        app: test-task-app
+    spec:
+      containers:
+      - name: app
+        image: "{{ ecr_repository }}:{{ image_tag }}"
+        # Стандартний порт для Spring Boot додатка
+        ports:
+        - containerPort: 3000
+        volumeMounts:
+        - name: efs-storage
+          mountPath: /app/data
+        envFrom:
+        - configMapRef:
+            name: app-config
+      volumes:
+      - name: efs-storage
+        persistentVolumeClaim:
+          claimName: efs-pvc

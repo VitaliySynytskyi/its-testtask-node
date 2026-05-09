@@ -35,13 +35,13 @@ app.use(cookieParser())
 app.use(express.static(path.join(__dirname, 'public')))
 
 // Force all requests on production to be served over https
-app.use(function (req, res, next) {
-  if (req.headers['x-forwarded-proto'] !== 'https' && process.env.NODE_ENV === 'production') {
-    const secureUrl = 'https://' + req.hostname + req.originalUrl
-    res.redirect(302, secureUrl)
-  }
-  next()
-})
+// app.use(function (req, res, next) {
+//   if (req.headers['x-forwarded-proto'] !== 'https' && process.env.NODE_ENV === 'production') {
+//     const secureUrl = 'https://' + req.hostname + req.originalUrl
+//     res.redirect(302, secureUrl)
+//   }
+//   next()
+// })
 
 // Set our application settings based on environment variables or query parameters
 app.use(settings)

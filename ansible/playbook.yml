@@ -1,0 +1,21 @@
+---
+- name: Build Docker Image and Deploy to EKS
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+  vars:
+    aws_region: "eu-central-1"
+    ecr_repository: "114171679692.dkr.ecr.eu-central-1.amazonaws.com/test-task-app"
+    # Оновлений синтаксис для дати (щоб не було Warning)
+    image_tag: "{{ ansible_facts.date_time.iso8601_basic_short }}" 
+    efs_id: "fs-0a323478434ea0454"
+    # Змінили назву з namespace на k8s_namespace
+    k8s_namespace: "default"
+
+    
+  roles:
+    - build_and_push
+    - deploy_to_eks
+  
+  

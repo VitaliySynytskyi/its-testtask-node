@@ -1,0 +1,35 @@
+---
+# ПРЯМІ КОМАНДИ HELM
+- name: Add AWS EFS CSI Driver Helm repo
+  command: "helm repo add aws-efs-csi-driver https://kubernetes-sigs.github.io/aws-efs-csi-driver/"
+
+- name: Update Helm repos
+  command: "helm repo update"
+
+- name: Install AWS EFS CSI Driver
+  command: "helm upgrade --install aws-efs-csi-driver aws-efs-csi-driver/aws-efs-csi-driver --namespace kube-system"
+  
+# НАТИВНИЙ СИНТАКСИС TEMPLATE З ДОДАНИМ NAMESPACE
+- name: Apply ConfigMap
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace }}"
+    template: "configmap.yml.j2"
+
+- name: Apply EFS Persistent Volume and Claim
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace }}"
+    template: "efs-storage.yml.j2"
+
+- name: Apply Deployment
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace }}"
+    template: "deployment.yml.j2"
+
+- name: Apply Service
+  kubernetes.core.k8s:
+    state: present
+    namespace: "{{ k8s_namespace }}"
+    template: "service.yml.j2"
